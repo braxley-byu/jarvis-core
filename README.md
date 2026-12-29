@@ -128,3 +128,8 @@ The tests use their own empty data folder and never touch `server/data/`.
 - `server/abilities/`: the tools, one file per area
 - `server/skills/`: starter skills
 - `server/tests/`: tests
+
+## License
+GNU Affero General Public License v3.0 (AGPL-3.0). You can use, change and share this code, but if you
+distribute a changed version or run it as a service for others, you have to publish your changes under the same
+license. See [LICENSE](LICENSE).
