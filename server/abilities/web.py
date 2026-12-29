@@ -52,7 +52,6 @@ _CODES = {0: "clear", 1: "mostly clear", 2: "partly cloudy", 3: "overcast", 45: 
           95: "thunderstorm", 96: "thunderstorm with hail", 99: "thunderstorm with hail"}
 
 
-@tool("Current weather and forecast.", place="City; leave empty for the user's home city", days="Days of forecast (1-10)")
 @cached(240)
 def weather_data(place: str = "", days: int = 3) -> dict:
     """Structured weather for the live desktop."""
@@ -80,6 +79,7 @@ def weather_data(place: str = "", days: int = 3) -> dict:
                      for i in range(len(d["time"]))]}
 
 
+@tool("Current weather and forecast.", place="City; leave empty for the user's home city", days="Days of forecast (1-10)")
 def get_weather(place: str = "", days: int = 3) -> str:
     place = place or CFG.get_path("owner.home_city", "Denver, Colorado")
     g = httpx.get("https://geocoding-api.open-meteo.com/v1/search",

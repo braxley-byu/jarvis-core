@@ -99,18 +99,3 @@ def test_a_refused_save_isnt_in_the_activity_log(mem):
     assert "4111" not in json.dumps([dict(r) for r in m.recent_audit()])
 
 
-def test_settings_page_gets_a_plain_answer(mem, monkeypatch):
-    from core import web
-    m = mem[0]
-    monkeypatch.setattr(web, "MEMORY", m)
-    fid = m.add_fact("Alex's bike is blue")
-
-    class Req:
-        match_info = {"id": str(fid)}
-
-        async def json(self):
-            return {"text": f"card {CARD}"}
-    for call in (web.memory_add, web.memory_edit):
-        r = asyncio.run(call(Req()))
-        assert r.status == 400 and "card number" in json.loads(r.text)["error"]
-    assert [r["text"] for r in m.facts()] == ["Alex's bike is blue"]

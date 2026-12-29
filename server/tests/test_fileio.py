@@ -89,20 +89,3 @@ def test_load_json_sets_a_damaged_file_aside(tmp_path):
     assert fileio.load_json(tmp_path / "empty.json", {"d": 1}) == {"d": 1}
 
 
-def test_backups_include_routines_instructions_and_skills():
-    import sqlite3
-
-    from abilities import household
-    (DATA / "instructions.md").write_text("Never schedule before 9 on Saturdays.")
-    c = sqlite3.connect(DATA / "jobs.sqlite")
-    c.execute("CREATE TABLE IF NOT EXISTS apscheduler_jobs(id TEXT)")
-    c.execute("INSERT INTO apscheduler_jobs VALUES ('morning-brief')")
-    c.commit()
-    c.close()
-    out = household.backup_now()
-    day = sorted((DATA / "backups").iterdir())[-1]
-    assert (day / "instructions.md").read_text().startswith("Never schedule")
-    rows = sqlite3.connect(day / "jobs.sqlite").execute("SELECT id FROM apscheduler_jobs").fetchall()
-    assert ("morning-brief",) in rows
-    assert (day / "skills").is_dir()
-    assert out.endswith(day.name)

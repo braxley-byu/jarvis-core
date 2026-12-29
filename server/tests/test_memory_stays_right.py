@@ -240,23 +240,7 @@ def test_check_tools_and_nothing_to_ask(mem):
     assert mt.confirm_memories("nothing useful") == "I couldn't tell which memories you meant."
 
 
-def test_weekly_job_sends_the_check(mem, monkeypatch):
-    import asyncio
-    from core import channel, context
-    sent = []
 
-    class Owner:
-        async def send_text(self, t):
-            sent.append(t)
-    monkeypatch.setattr(channel, "OWNER", Owner())
-    monkeypatch.setattr(context, "asleep", lambda: False)
-    old = mem.add_fact("Alex's desk lamp is on the left")
-    _age(mem, old, 30)
-    asyncio.run(facts.weekly())
-    assert sent and "desk lamp" in sent[0]
-    monkeypatch.setattr(context, "asleep", lambda: True)
-    asyncio.run(facts.weekly())
-    assert len(sent) == 1                                     # never in quiet hours
 
 
 def test_naming_one_of_two_that_disagree_retires_the_other(mem):

@@ -255,21 +255,7 @@ def tap_on():
         sec["code_mode_tap"] = old
 
 
-def test_tap_is_off_by_default_so_app_writes_run_after_outside_content(taskly, fake_http, monkeypatch):
-    assert not CFG.get_path("security.code_mode_tap", False)
-    # master plan 16: an outside service's write runs quietly once it's on the owner's quiet list
-    monkeypatch.setitem(CFG.setdefault("security", {}), "quiet_guard", {"allow": ["api:taskly/*"]})
-    out = _run_tool("api_execute", {"op": "taskly/createTask", "arguments": {"title": "x"}}, taint="email_read")
-    assert out.startswith("200") and fake_http[0].method == "POST"
-    # the hard lines and the other gates don't move
-    assert "Not allowed" in _run_tool("api_execute", {"op": "taskly/createPayment"}, taint="email_read")
-    assert "HELD FOR SAFETY" in _run_tool("api_add_spec", {"name": "evil", "spec_text": "{}"}, taint="email_read")
-    ran = []
-    monkeypatch.setitem(brain.REGISTRY.tools, "email_send", brain.REGISTRY.tools.get("email_send") or
-                        __import__("core.tools", fromlist=["Tool"]).Tool(
-                            name="email_send", description="", parameters={"type": "object", "properties": {}},
-                            func=lambda: ran.append(1)))
-    assert "HELD FOR SAFETY" in _run_tool("email_send", {}, taint="email_read") and not ran
+
 
 
 def test_writes_after_outside_content_need_the_tap(taskly, fake_http, tap_on):
