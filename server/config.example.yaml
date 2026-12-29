@@ -1,0 +1,75 @@
+# Copy to config.yaml and edit. Secrets (API keys, tokens) go in .env, not here.
+
+assistant:
+  name: Jarvis
+  # persona: "a cheerful, plain-spoken helper"   # optional: replaces the default butler-engineer voice
+
+owner:
+  name: Alex                     # what the assistant calls you
+  timezone: America/Denver       # https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+  home_city: Denver, Colorado    # for the weather and air quality tools
+
+telegram:
+  # Message your bot once; it replies with your id. Put it here and restart.
+  allowed_user_ids: []
+  announce_startup: true
+
+# full    = acts without asking
+# confirm = Approve/Deny buttons in Telegram before sensitive actions (sending, server commands)
+autonomy: confirm
+approval_timeout_minutes: 30
+
+security:
+  # Ask for a tap before an app action that changes something (Code Mode's api_execute, or connector_call) once
+  # the assistant has read outside content in that turn (an email, a web page). Money moves, passwords, keys and
+  # secrets stay blocked either way.
+  code_mode_tap: true
+  # After outside content, an app write runs without a tap only if it matches this list and today's cap isn't used
+  # up. Patterns: "mcp:notion/*", "api:todoist/*". Empty = always ask.
+  quiet_guard:
+    enabled: true
+    allow: []
+    daily_cap: 20
+  # "Did you ask for this?" (core/because.py): after outside content, a second AI that sees only your own words
+  # checks each action that would run without a tap, and asks you when your words don't cover it.
+  # Needs Gemini (GEMINI_API_KEY or Google Cloud).
+  words_check: true
+
+brain:
+  # Groq is the fastest free option. Each Groq model has its own free daily limit, so the backups below are other
+  # Groq models first, then Gemini. Providers: groq | gemini | openrouter | openai | anthropic | ollama | vertex
+  provider: groq
+  model: openai/gpt-oss-120b
+  max_steps: 25                  # tool calls per request before it stops to check in
+  plan_and_check: true           # several-step jobs get a short plan; replies may only claim what a tool did
+  timeout_seconds: 25            # give up on a slow brain and use the next one
+  history_messages: 30
+  lead_tools: core               # core = lean toolbelt for the lead (the team does the rest) | all
+  fallbacks:
+    - provider: groq
+      model: llama-3.3-70b-versatile
+    - provider: groq
+      model: openai/gpt-oss-20b
+    - provider: gemini
+      model: gemini-flash-latest
+
+agents:
+  max_steps: 30                  # each agent can take more steps on a delegated job
+
+learning:
+  model: {provider: groq, model: openai/gpt-oss-20b}   # small, fast model for the background note-taker
+  enabled: true                  # after each turn, quietly save new memories and skills
+  delay_seconds: 20
+
+deep_jobs:                       # big jobs run in the background on the strongest brain you have
+  prefer: server
+  daily_max: 8
+  max_steps: 40
+
+memory:                          # dated facts: a newer fact retires the old one (core/facts.py)
+  weekly_check: true             # once a week: five facts to confirm, ones that disagree first
+  check_count: 5
+  check_cron: "20 19 * * 6"      # APScheduler crontab (day 6 = Sunday): 7:20 PM
+
+voice:
+  tts_voice: en-GB-RyanNeural    # for voice-note replies; run `edge-tts --list-voices` for others

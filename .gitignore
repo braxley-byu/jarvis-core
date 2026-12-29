@@ -1,0 +1,11 @@
+# secrets, memories and per-machine settings stay on each machine, never in git
+.env
+config.yaml
+server/data/
+.venv/
+__pycache__/
+*.pyc
+*.log
+google_token.json
+client_secret*.json
+*.db

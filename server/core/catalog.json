@@ -1,0 +1,736 @@
+{
+ "_note": "Remote MCP endpoints adapted from the MIT-licensed Hermes Agent catalog (github.com/NousResearch/hermes-agent/optional-mcps) plus a few extras.",
+ "connectors": [
+  {
+   "name": "pipedream",
+   "description": "Pipedream: one sign-in for every app you've linked there (3,000+ apps, free). Free alternative to Composio.",
+   "type": "http",
+   "url": "https://mcp.pipedream.net/v2",
+   "auth": "oauth",
+   "docs": "https://mcp.pipedream.com/configuration"
+  },
+  {
+   "name": "airtable",
+   "description": "Bases, tables, and records from your Airtable workspace.",
+   "type": "http",
+   "url": "https://mcp.airtable.com/mcp",
+   "auth": "oauth",
+   "docs": "https://support.airtable.com/articles/9897799762-using-the-airtable-mcp-server"
+  },
+  {
+   "name": "algolia",
+   "description": "Algolia search: indices, analytics, and settings (read-only).",
+   "type": "http",
+   "url": "https://mcp.algolia.com/mcp",
+   "auth": "oauth",
+   "docs": "https://www.algolia.com/doc/guides/model-context-protocol/productivity-mcp"
+  },
+  {
+   "name": "alltrails",
+   "description": "AllTrails: find hikes and trails with reviews and ratings.",
+   "type": "http",
+   "url": "https://www.alltrails.com/mcp",
+   "auth": "none",
+   "docs": "https://www.alltrails.com/mcp"
+  },
+  {
+   "name": "amplitude",
+   "description": "Amplitude analytics: charts, dashboards, experiments, flags.",
+   "type": "http",
+   "url": "https://mcp.amplitude.com/mcp",
+   "auth": "oauth",
+   "docs": "https://amplitude.com/docs/amplitude-ai/amplitude-mcp"
+  },
+  {
+   "name": "apify",
+   "description": "Apify: thousands of ready-made scrapers (Instagram, Google Maps, Amazon, TikTok...). Paste an Apify token.",
+   "type": "http",
+   "url": "https://mcp.apify.com",
+   "auth": "header",
+   "docs": "https://docs.apify.com/platform/integrations/mcp",
+   "header_hint": "Authorization: Bearer <Apify API token>"
+  },
+  {
+   "name": "asana",
+   "description": "Tasks, projects, and goals from your Asana workspace.",
+   "type": "http",
+   "url": "https://mcp.asana.com/v2/mcp",
+   "auth": "oauth",
+   "docs": "https://developers.asana.com/docs/integrating-with-asanas-mcp-server"
+  },
+  {
+   "name": "atlassian",
+   "description": "Jira issues and Confluence pages via Atlassian's hosted remote MCP.",
+   "type": "http",
+   "url": "https://mcp.atlassian.com/v2/mcp",
+   "auth": "oauth",
+   "docs": "https://support.atlassian.com/rovo/docs/getting-started-with-the-atlassian-remote-mcp-server/"
+  },
+  {
+   "name": "attio",
+   "description": "CRM records, lists, and notes in Attio.",
+   "type": "http",
+   "url": "https://mcp.attio.com/mcp",
+   "auth": "oauth",
+   "docs": "https://attio.com/help/apps/other-apps/using-the-attio-mcp-server"
+  },
+  {
+   "name": "aws-knowledge",
+   "description": "Authoritative AWS docs, API references, and best practices.",
+   "type": "http",
+   "url": "https://knowledge-mcp.global.api.aws",
+   "auth": "none",
+   "docs": "https://awslabs.github.io/mcp/servers/aws-knowledge-mcp-server/"
+  },
+  {
+   "name": "betterstack",
+   "description": "Better Stack: logs, uptime monitors, incidents, and status pages.",
+   "type": "http",
+   "url": "https://mcp.betterstack.com",
+   "auth": "oauth",
+   "docs": "https://betterstack.com/docs/getting-started/integrations/mcp/"
+  },
+  {
+   "name": "box",
+   "description": "Box: search, read and organise your Box files.",
+   "type": "http",
+   "url": "https://mcp.box.com",
+   "auth": "oauth",
+   "docs": "https://developer.box.com/guides/box-mcp"
+  },
+  {
+   "name": "buildkite",
+   "description": "CI/CD pipelines, builds, and test results from Buildkite.",
+   "type": "http",
+   "url": "https://mcp.buildkite.com/mcp",
+   "auth": "oauth",
+   "docs": "https://buildkite.com/docs/apis/mcp-server"
+  },
+  {
+   "name": "calendly",
+   "description": "Scheduling links, events, and invitees from Calendly.",
+   "type": "http",
+   "url": "https://mcp.calendly.com",
+   "auth": "oauth",
+   "docs": "https://developer.calendly.com/calendly-mcp-server"
+  },
+  {
+   "name": "canva",
+   "description": "Create, search, and manage Canva designs.",
+   "type": "http",
+   "url": "https://mcp.canva.com/mcp",
+   "auth": "oauth",
+   "docs": "https://www.canva.dev/docs/mcp/"
+  },
+  {
+   "name": "circleci",
+   "description": "CircleCI: diagnose build failures, read logs, rerun workflows.",
+   "type": "http",
+   "url": "https://mcp.circleci.com/v1/mcp",
+   "auth": "oauth",
+   "docs": "https://circleci.com/docs/guides/toolkit/circleci-mcp-overview/"
+  },
+  {
+   "name": "clickup",
+   "description": "Tasks, docs, and workspaces in ClickUp.",
+   "type": "http",
+   "url": "https://mcp.clickup.com/mcp",
+   "auth": "oauth",
+   "docs": "https://developer.clickup.com/docs/connect-an-ai-assistant-to-clickups-mcp-server"
+  },
+  {
+   "name": "close",
+   "description": "Sales CRM: leads, opportunities, calls, and emails.",
+   "type": "http",
+   "url": "https://mcp.close.com/mcp",
+   "auth": "oauth",
+   "docs": "https://help.close.com/docs/mcp-server"
+  },
+  {
+   "name": "cloudflare",
+   "description": "Full Cloudflare API access via the official remote MCP.",
+   "type": "http",
+   "url": "https://mcp.cloudflare.com/mcp?codemode=false",
+   "auth": "oauth",
+   "docs": "https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/"
+  },
+  {
+   "name": "cloudflare-docs",
+   "description": "Cloudflare developer docs (free, no sign-in).",
+   "type": "http",
+   "url": "https://docs.mcp.cloudflare.com/sse",
+   "auth": "none",
+   "docs": "https://developers.cloudflare.com"
+  },
+  {
+   "name": "cloudinary",
+   "description": "Upload, search, and transform media assets in Cloudinary.",
+   "type": "http",
+   "url": "https://asset-management.mcp.cloudinary.com/mcp",
+   "auth": "oauth",
+   "docs": "https://cloudinary.com/documentation/cloudinary_llm_mcp"
+  },
+  {
+   "name": "comfy-cloud",
+   "description": "Generate images, video, audio, and 3D on Comfy Cloud.",
+   "type": "http",
+   "url": "https://cloud.comfy.org/mcp",
+   "auth": "oauth",
+   "docs": "https://docs.comfy.org/agent-tools/cloud"
+  },
+  {
+   "name": "composio",
+   "description": "Optional paid hub (1,000+ apps). Not needed: most apps below connect directly for free.",
+   "type": "http",
+   "url": "",
+   "auth": "custom",
+   "docs": "https://composio.dev"
+  },
+  {
+   "name": "context7",
+   "description": "Up-to-date, version-specific library docs and code examples.",
+   "type": "http",
+   "url": "https://mcp.context7.com/mcp",
+   "auth": "none",
+   "docs": "https://context7.com/docs/resources/all-clients"
+  },
+  {
+   "name": "craft",
+   "description": "Craft: structured docs, tasks, and personal knowledge base.",
+   "type": "http",
+   "url": "https://mcp.craft.do/my/mcp",
+   "auth": "oauth",
+   "docs": "https://support.craft.do/hc/en-us/articles/29455875123101"
+  },
+  {
+   "name": "datadog",
+   "description": "Logs, monitors, dashboards, and incidents from Datadog.",
+   "type": "http",
+   "url": "https://mcp.datadoghq.com/api/unstable/mcp-server/mcp",
+   "auth": "oauth",
+   "docs": "https://docs.datadoghq.com/bits_ai/mcp_server/"
+  },
+  {
+   "name": "deepwiki",
+   "description": "Ask questions about any public GitHub repo (Devin's DeepWiki).",
+   "type": "http",
+   "url": "https://mcp.deepwiki.com/mcp",
+   "auth": "none",
+   "docs": "https://docs.devin.ai/work-with-devin/deepwiki-mcp"
+  },
+  {
+   "name": "dropbox",
+   "description": "Search, read, and manage files in Dropbox.",
+   "type": "http",
+   "url": "https://mcp.dropbox.com/mcp",
+   "auth": "oauth",
+   "docs": "https://help.dropbox.com/integrations/connect-dropbox-mcp-server"
+  },
+  {
+   "name": "egnyte",
+   "description": "Egnyte: search and read company files.",
+   "type": "http",
+   "url": "https://mcp-server.egnyte.com/sse",
+   "auth": "oauth",
+   "docs": "https://developers.egnyte.com"
+  },
+  {
+   "name": "exa",
+   "description": "Exa: fast neural web search and page contents (free, no sign-in).",
+   "type": "http",
+   "url": "https://mcp.exa.ai/mcp",
+   "auth": "none",
+   "docs": "https://docs.exa.ai/reference/exa-mcp"
+  },
+  {
+   "name": "figma",
+   "description": "Official Figma remote MCP — design context, Code Connect, and write-to-canvas via https://mcp.figma.com/mcp (OAuth).",
+   "type": "http",
+   "url": "https://mcp.figma.com/mcp",
+   "auth": "oauth",
+   "docs": "https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/"
+  },
+  {
+   "name": "find-a-domain",
+   "description": "Find available domain names (free, no sign-in).",
+   "type": "http",
+   "url": "https://api.findadomain.dev/mcp",
+   "auth": "none",
+   "docs": "https://findadomain.dev"
+  },
+  {
+   "name": "fireflies",
+   "description": "Meeting transcripts, summaries, and action items.",
+   "type": "http",
+   "url": "https://api.fireflies.ai/mcp",
+   "auth": "oauth",
+   "docs": "https://docs.fireflies.ai/getting-started/mcp-configuration"
+  },
+  {
+   "name": "gamma",
+   "description": "Gamma: generate and edit AI presentations, docs, and sites.",
+   "type": "http",
+   "url": "https://mcp.gamma.app/mcp",
+   "auth": "oauth",
+   "docs": "https://developers.gamma.app/docs/gamma-mcp-server"
+  },
+  {
+   "name": "github",
+   "description": "Repos, issues, pull requests and code search (GitHub's official MCP). Needs a personal access token.",
+   "type": "http",
+   "url": "https://api.githubcopilot.com/mcp/",
+   "auth": "header",
+   "header_hint": "Authorization: Bearer <GitHub personal access token>",
+   "docs": "https://github.com/github/github-mcp-server"
+  },
+  {
+   "name": "gitlab",
+   "description": "GitLab: issues, merge requests, pipelines, and repo context.",
+   "type": "http",
+   "url": "https://gitlab.com/api/v4/mcp",
+   "auth": "oauth",
+   "docs": "https://docs.gitlab.com/user/model_context_protocol/mcp_server/"
+  },
+  {
+   "name": "gitmcp",
+   "description": "GitMCP: read any public GitHub repo's docs and code (free, no sign-in).",
+   "type": "http",
+   "url": "https://gitmcp.io/docs",
+   "auth": "none",
+   "docs": "https://gitmcp.io"
+  },
+  {
+   "name": "globalping",
+   "description": "Ping, traceroute, DNS, and HTTP tests from global probes.",
+   "type": "http",
+   "url": "https://mcp.globalping.dev/mcp",
+   "auth": "oauth",
+   "docs": "https://github.com/jsdelivr/globalping-mcp-server"
+  },
+  {
+   "name": "google-maps",
+   "description": "Google Maps: places, directions, travel times. Paste a Maps API key (free monthly credit).",
+   "type": "http",
+   "url": "https://mapstools.googleapis.com/mcp",
+   "auth": "header",
+   "docs": "https://developers.google.com/maps/ai/mcp",
+   "header_hint": "X-Goog-Api-Key: <Google Maps API key>"
+  },
+  {
+   "name": "grafana",
+   "description": "Query metrics, logs, dashboards, alerts, and incidents from Grafana Cloud.",
+   "type": "http",
+   "url": "https://mcp.grafana.com/mcp",
+   "auth": "oauth",
+   "docs": "https://grafana.com/docs/grafana-cloud/ai-tools/mcp-servers/cloud-mcp/"
+  },
+  {
+   "name": "hubspot",
+   "description": "HubSpot CRM: contacts, companies, deals and notes. Paste a private-app token.",
+   "type": "http",
+   "url": "https://app.hubspot.com/mcp/v1/http",
+   "auth": "header",
+   "docs": "https://developers.hubspot.com/mcp",
+   "header_hint": "Authorization: Bearer <HubSpot private app token>"
+  },
+  {
+   "name": "hugging_face",
+   "description": "Models, datasets, Spaces, and papers from the Hugging Face Hub.",
+   "type": "http",
+   "url": "https://huggingface.co/mcp",
+   "auth": "oauth",
+   "docs": "https://huggingface.co/docs/hub/agents-mcp"
+  },
+  {
+   "name": "indeed",
+   "description": "Search jobs and listings on Indeed.",
+   "type": "http",
+   "url": "https://mcp.indeed.com/claude/mcp",
+   "auth": "oauth",
+   "docs": "https://docs.indeed.com/indeed-mcp"
+  },
+  {
+   "name": "intercom",
+   "description": "Conversations, tickets, and customer data from Intercom.",
+   "type": "http",
+   "url": "https://mcp.intercom.com/mcp",
+   "auth": "oauth",
+   "docs": "https://developers.intercom.com/docs/guides/mcp"
+  },
+  {
+   "name": "jam",
+   "description": "Jam: bug reports with recordings, console and network logs.",
+   "type": "http",
+   "url": "https://mcp.jam.dev/mcp",
+   "auth": "oauth",
+   "docs": "https://jam.dev/docs"
+  },
+  {
+   "name": "kiwi",
+   "description": "Kiwi.com flight search: itineraries with direct booking links.",
+   "type": "http",
+   "url": "https://mcp.kiwi.com",
+   "auth": "none",
+   "docs": "https://www.kiwi.com/stories/kiwi-mcp-connector/"
+  },
+  {
+   "name": "klaviyo",
+   "description": "Klaviyo marketing: campaigns, flows, segments, and reporting.",
+   "type": "http",
+   "url": "https://mcp.klaviyo.com/mcp?core-tools-only=true&disable-tools-with-user-generated-content=true",
+   "auth": "oauth",
+   "docs": "https://developers.klaviyo.com/en/docs/klaviyo_mcp_server"
+  },
+  {
+   "name": "linear",
+   "description": "Find, create, and update Linear issues, projects, and comments.",
+   "type": "http",
+   "url": "https://mcp.linear.app/mcp",
+   "auth": "oauth",
+   "docs": "https://linear.app/docs/mcp"
+  },
+  {
+   "name": "livescore",
+   "description": "Live sports scores and fixtures (free, no sign-in).",
+   "type": "http",
+   "url": "https://livescoremcp.com/sse",
+   "auth": "none",
+   "docs": "https://livescoremcp.com"
+  },
+  {
+   "name": "manifold",
+   "description": "Manifold Markets: forecasts and prediction markets (free).",
+   "type": "http",
+   "url": "https://api.manifold.markets/v0/mcp",
+   "auth": "none",
+   "docs": "https://manifold.markets"
+  },
+  {
+   "name": "microsoft-learn",
+   "description": "Official Microsoft, Azure, and .NET docs and code samples.",
+   "type": "http",
+   "url": "https://learn.microsoft.com/api/mcp",
+   "auth": "none",
+   "docs": "https://learn.microsoft.com/en-us/training/support/mcp-get-started"
+  },
+  {
+   "name": "miro",
+   "description": "Read and edit Miro boards, diagrams, and frames.",
+   "type": "http",
+   "url": "https://mcp.miro.com/",
+   "auth": "oauth",
+   "docs": "https://developers.miro.com/docs/connecting-to-miro-mcp"
+  },
+  {
+   "name": "mixpanel",
+   "description": "Mixpanel analytics: events, funnels, retention, dashboards.",
+   "type": "http",
+   "url": "https://mcp.mixpanel.com/mcp",
+   "auth": "oauth",
+   "docs": "https://docs.mixpanel.com/docs/mcp"
+  },
+  {
+   "name": "monday",
+   "description": "Boards, items, docs, and workflows in monday.com.",
+   "type": "http",
+   "url": "https://mcp.monday.com/mcp",
+   "auth": "oauth",
+   "docs": "https://developer.monday.com/apps/docs/mondaycom-mcp-integration"
+  },
+  {
+   "name": "morningstar",
+   "description": "Morningstar: fund and stock research data.",
+   "type": "http",
+   "url": "https://mcp.morningstar.com/mcp",
+   "auth": "oauth",
+   "docs": "https://www.morningstar.com"
+  },
+  {
+   "name": "motherduck",
+   "description": "MotherDuck: query DuckDB cloud warehouses with SQL.",
+   "type": "http",
+   "url": "https://api.motherduck.com/mcp",
+   "auth": "oauth",
+   "docs": "https://motherduck.com/docs/key-tasks/ai-and-motherduck/mcp-setup/"
+  },
+  {
+   "name": "n8n-official",
+   "description": "Connect to your n8n instance's official MCP server with browser OAuth.",
+   "type": "http",
+   "url": "${N8N_MCP_SERVER_URL}",
+   "auth": "oauth",
+   "docs": "https://docs.n8n.io/connect/connect-to-n8n-mcp-server/"
+  },
+  {
+   "name": "neon",
+   "description": "Neon serverless Postgres: projects, branches, and SQL.",
+   "type": "http",
+   "url": "https://mcp.neon.tech/mcp",
+   "auth": "oauth",
+   "docs": "https://neon.com/docs/ai/neon-mcp-server"
+  },
+  {
+   "name": "netlify",
+   "description": "Sites, deploys, and env vars via Netlify's hosted MCP.",
+   "type": "http",
+   "url": "https://netlify-mcp.netlify.app/mcp",
+   "auth": "oauth",
+   "docs": "https://docs.netlify.com/build/build-with-ai/agent-setup-guides/agent-setup-overview/"
+  },
+  {
+   "name": "notion",
+   "description": "Pages and databases from your Notion workspace.",
+   "type": "http",
+   "url": "https://mcp.notion.com/mcp",
+   "auth": "oauth",
+   "docs": "https://developers.notion.com/docs/mcp"
+  },
+  {
+   "name": "parallel-search",
+   "description": "Parallel: deep web search built for agents.",
+   "type": "http",
+   "url": "https://search-mcp.parallel.ai/mcp",
+   "auth": "oauth",
+   "docs": "https://docs.parallel.ai"
+  },
+  {
+   "name": "paypal",
+   "description": "Payments, invoices, and subscriptions via PayPal's hosted MCP.",
+   "type": "http",
+   "url": "https://mcp.paypal.com/sse",
+   "auth": "oauth",
+   "docs": "https://developer.paypal.com/tools/mcp-server/"
+  },
+  {
+   "name": "plaid",
+   "description": "Plaid dashboard: integrations, Items, and usage debugging.",
+   "type": "http",
+   "url": "https://api.dashboard.plaid.com/mcp/",
+   "auth": "oauth",
+   "docs": "https://plaid.com/docs/resources/mcp/"
+  },
+  {
+   "name": "postman",
+   "description": "Postman workspaces, collections, environments, and APIs.",
+   "type": "http",
+   "url": "https://mcp.postman.com/minimal",
+   "auth": "oauth",
+   "docs": "https://learning.postman.com/docs/reference/postman-api/postman-mcp-server/postman-mcp-remote-server/"
+  },
+  {
+   "name": "prisma-postgres",
+   "description": "Create and manage Prisma Postgres databases.",
+   "type": "http",
+   "url": "https://mcp.prisma.io/mcp",
+   "auth": "oauth",
+   "docs": "https://www.prisma.io/docs/postgres/integrations/mcp-server"
+  },
+  {
+   "name": "railway",
+   "description": "Railway: projects, services, deployments, and environments.",
+   "type": "http",
+   "url": "https://mcp.railway.com",
+   "auth": "oauth",
+   "docs": "https://docs.railway.com/guides/mcp-server"
+  },
+  {
+   "name": "ramp",
+   "description": "Ramp: company cards, spend and receipts (read-only use).",
+   "type": "http",
+   "url": "https://ramp-mcp-remote.ramp.com/mcp",
+   "auth": "oauth",
+   "docs": "https://ramp.com"
+  },
+  {
+   "name": "rentahuman",
+   "description": "Find people and manage real-world work through RentAHuman.",
+   "type": "http",
+   "url": "https://rentahuman.ai/api/mcp",
+   "auth": "oauth",
+   "docs": "https://rentahuman.ai/docs#mcp"
+  },
+  {
+   "name": "robinhood",
+   "description": "Robinhood agentic trading: portfolio, balances, and orders.",
+   "type": "http",
+   "url": "https://agent.robinhood.com/mcp/trading",
+   "auth": "oauth",
+   "docs": "https://robinhood.com/us/en/support/articles/agentic-trading-overview/"
+  },
+  {
+   "name": "semgrep",
+   "description": "Scan code for security vulnerabilities with Semgrep.",
+   "type": "http",
+   "url": "https://mcp.semgrep.ai/mcp",
+   "auth": "oauth",
+   "docs": "https://semgrep.dev/docs/mcp"
+  },
+  {
+   "name": "sentry",
+   "description": "Issues, stack traces, and error context from Sentry.",
+   "type": "http",
+   "url": "https://mcp.sentry.dev/mcp",
+   "auth": "oauth",
+   "docs": "https://docs.sentry.io/product/sentry-mcp/"
+  },
+  {
+   "name": "slack",
+   "description": "Slack: search messages, read channels and threads, post as you (Slack's official MCP). Needs a free Slack app of your own (about 3 minutes).",
+   "type": "http",
+   "url": "https://mcp.slack.com/mcp",
+   "auth": "oauth_app",
+   "docs": "https://docs.slack.dev/ai/mcp-server",
+   "app_url": "https://api.slack.com/apps",
+   "scopes": [
+    "search:read.public",
+    "search:read.private",
+    "search:read.mpim",
+    "search:read.im",
+    "search:read.files",
+    "search:read.users",
+    "files:read",
+    "chat:write",
+    "channels:history",
+    "groups:history",
+    "mpim:history",
+    "im:history",
+    "channels:read",
+    "groups:read",
+    "mpim:read",
+    "im:read",
+    "reactions:read",
+    "reactions:write",
+    "users:read",
+    "canvases:read"
+   ]
+  },
+  {
+   "name": "square",
+   "description": "Catalog, orders, and payments via Square's hosted MCP.",
+   "type": "http",
+   "url": "https://mcp.squareup.com/sse",
+   "auth": "oauth",
+   "docs": "https://developer.squareup.com/docs/mcp"
+  },
+  {
+   "name": "stack-overflow",
+   "description": "Stack Overflow: search questions and answers.",
+   "type": "http",
+   "url": "https://mcp.stackoverflow.com",
+   "auth": "oauth",
+   "docs": "https://stackoverflow.com"
+  },
+  {
+   "name": "strava",
+   "description": "Strava: activities, fitness trends, training load (read-only).",
+   "type": "http",
+   "url": "https://mcp.strava.com/mcp",
+   "auth": "oauth",
+   "docs": "https://support.strava.com/en-us/articles/15401531-strava-mcp-connector"
+  },
+  {
+   "name": "stripe",
+   "description": "Payments, customers, and invoices via Stripe's hosted MCP.",
+   "type": "http",
+   "url": "https://mcp.stripe.com",
+   "auth": "oauth",
+   "docs": "https://docs.stripe.com/mcp"
+  },
+  {
+   "name": "supabase",
+   "description": "Database, auth, and storage from your Supabase projects.",
+   "type": "http",
+   "url": "https://mcp.supabase.com/mcp",
+   "auth": "oauth",
+   "docs": "https://supabase.com/docs/guides/ai-tools/mcp"
+  },
+  {
+   "name": "todoist",
+   "description": "Manage Todoist tasks and projects.",
+   "type": "http",
+   "url": "https://ai.todoist.net/mcp",
+   "auth": "oauth",
+   "docs": "https://www.todoist.com/help/articles/todoist-mcp-server"
+  },
+  {
+   "name": "trivago",
+   "description": "trivago hotel search: compare prices by city and dates.",
+   "type": "http",
+   "url": "https://mcp.trivago.com/mcp",
+   "auth": "none",
+   "docs": "https://mcp.trivago.com/mcp"
+  },
+  {
+   "name": "twelve-data",
+   "description": "Stocks, forex, and crypto market data from Twelve Data.",
+   "type": "http",
+   "url": "https://mcp.twelvedata.com/mcp",
+   "auth": "oauth",
+   "docs": "https://twelvedata.com/docs"
+  },
+  {
+   "name": "twilio-docs",
+   "description": "Twilio developer docs search (public beta, read-only).",
+   "type": "http",
+   "url": "https://mcp.twilio.com/docs",
+   "auth": "none",
+   "docs": "https://www.twilio.com/docs/ai/mcp"
+  },
+  {
+   "name": "unreal-engine",
+   "description": "Drive the Unreal Engine 5.8 editor over its local MCP server.",
+   "type": "http",
+   "url": "http://127.0.0.1:8000/mcp",
+   "auth": "none",
+   "docs": "https://dev.epicgames.com/documentation/unreal-engine/unreal-mcp-in-unreal-editor"
+  },
+  {
+   "name": "vercel",
+   "description": "Deployments, logs, and projects via Vercel's hosted MCP.",
+   "type": "http",
+   "url": "https://mcp.vercel.com",
+   "auth": "oauth",
+   "docs": "https://vercel.com/docs/mcp"
+  },
+  {
+   "name": "webflow",
+   "description": "Sites, CMS collections, and pages via Webflow's hosted MCP.",
+   "type": "http",
+   "url": "https://mcp.webflow.com/mcp",
+   "auth": "oauth",
+   "docs": "https://developers.webflow.com/mcp/reference/getting-started"
+  },
+  {
+   "name": "wix",
+   "description": "Wix: manage your Wix sites, pages, store and bookings.",
+   "type": "http",
+   "url": "https://mcp.wix.com/sse",
+   "auth": "oauth",
+   "docs": "https://dev.wix.com/docs/sdk/articles/use-the-wix-mcp/about-the-wix-mcp"
+  },
+  {
+   "name": "wolfram",
+   "description": "Wolfram|Alpha computation, math, and curated knowledge.",
+   "type": "http",
+   "url": "https://agenttools.wolfram.com/mcp",
+   "auth": "none",
+   "docs": "https://www.wolfram.com/agent-tools/"
+  },
+  {
+   "name": "wordpress-com",
+   "description": "WordPress.com: posts, pages, drafts, stats, and comments.",
+   "type": "http",
+   "url": "https://public-api.wordpress.com/wpcom/v2/mcp/v1",
+   "auth": "oauth",
+   "docs": "https://developer.wordpress.com/docs/mcp/"
+  },
+  {
+   "name": "zapier",
+   "description": "Thousands of apps through Zapier's MCP. Paste the MCP URL Zapier gives you.",
+   "type": "http",
+   "url": "",
+   "auth": "custom",
+   "docs": "https://zapier.com/mcp"
+  }
+ ]
+}

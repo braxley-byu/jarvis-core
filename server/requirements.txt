@@ -1,0 +1,20 @@
+openai>=1.40
+python-telegram-bot>=21,<23
+apscheduler>=3.10,<4
+sqlalchemy>=2
+httpx>=0.27
+pyyaml
+python-dotenv
+ddgs                 # web search
+trafilatura          # reading web pages
+playwright           # the cloud browser (run: python -m playwright install chromium)
+google-api-python-client
+google-auth-oauthlib
+edge-tts             # spoken replies to voice notes
+mcp>=2.3,<3          # connectors
+pypdf
+python-docx
+openpyxl
+pillow
+aiohttp>=3.9
+pytest>=8

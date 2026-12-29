@@ -1,0 +1,15 @@
+name: tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r server/requirements.txt
+      - run: cd server && python -c "import abilities; abilities.load_all(); from core.tools import REGISTRY; print(len(REGISTRY.tools), 'tools')"
+      - run: cd server && python -m pytest tests -q -rf
